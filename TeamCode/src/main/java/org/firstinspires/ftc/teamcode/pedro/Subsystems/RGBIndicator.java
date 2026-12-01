@@ -35,4 +35,5 @@ public class RGBIndicator {
         RGB.setPosition(rainbowVariable);
         rainbowVariable += 0.005;
         if (rainbowVariable > 0.722||rainbowVariable < 0.277){ rainbowVariable = Math.random();}
-}}
+    }
+}

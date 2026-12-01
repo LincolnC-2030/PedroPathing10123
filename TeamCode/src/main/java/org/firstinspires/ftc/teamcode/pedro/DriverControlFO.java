@@ -24,13 +24,16 @@ public class DriverControlFO extends OpMode {
     DriveTrain driveTrain;
     private enum DriveState{
         MANUAL,
-        AUTO
+        AUTO,
+        DRIFTING
     }
     private DriveState currentState = DriveState.MANUAL;
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private Pose currentPose = poseFactory.of(0.0,0.0,0.0);
     private Pose shootingPose = poseFactory.of(0.0,0.0,0.0);
+    private Pose turnPose = poseFactory.of(0.0,0.0,0.0);
+    private Pose driftPose = poseFactory.of(0.0,0.0,0.0);
     private RGBIndicator rgb;
 
     private Shooter shooter;
@@ -71,11 +74,21 @@ public class DriverControlFO extends OpMode {
                         currentState = DriveState.AUTO;
                     }
                 }
+                if (gamepad1.bWasPressed()){
+                    currentPose = follower.pose();
+                    turnPose = poseFactory.of(currentPose.x()+0.0001, currentPose.y()+0.0001,follower.pose().heading()-180*-1);
+                    Path pathTurn = line(currentPose,turnPose).linear(currentPose,turnPose);
+                    follower.follow(pathTurn);
+                    currentState = DriveState.AUTO;
+                }
+//                if (gamepad1.yWasPressed()){
+//                    currentState = DriveState.DRIFTING;
+//                }
                 if (gamepad2.aWasPressed()){
                     shooter.setVelocity(2000);
                 }
                 if (gamepad2.bWasPressed()){
-                    shooter.stop();
+                    shooter.setVelocity(0);
                 }
                 break;
             case AUTO:
@@ -91,11 +104,23 @@ public class DriverControlFO extends OpMode {
                     rgb.setZERO();
                 }
                 break;
-        }
+//            case DRIFTING:
+//                driveTrain.drive(gamepad1);
+//                currentPose = follower.pose();
+//                driftPose = poseFactory.of(currentPose.x()+0.0001, currentPose.y()+0.0001,30);
+//                Path pathDrift = line(currentPose,driftPose).linear(currentPose,driftPose);
+//                if (gamepad1.yWasPressed()){
+//                    currentState = DriveState.MANUAL;
+//                }
+//                break;
 
+
+        }
         telemetry.addData("Drive State:", currentState);
         telemetry.addData("yawAngle:",driveTrain.sendYawAngle());
         telemetry.addData("UpPressed?:", driveTrain.sendDpadUpWasPressed());
+        telemetry.addData("Left Motor Velocity:", shooter.getVelocityLeft());
+        telemetry.addData("Right Motor Velocity:", shooter.getVelocityRight());
         telemetry.update();
 
     }
