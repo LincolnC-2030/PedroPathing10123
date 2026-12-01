@@ -36,7 +36,7 @@ public class Shooter {
 
     public void setVelocity(double targetTicksPerSec){
         shooterMotorLeft.setVelocity(targetTicksPerSec);
-//        shooterMotorRight.setVelocity(targetTicksPerSec);
+        shooterMotorRight.setVelocity(targetTicksPerSec);
 }
     public void stop(){
         shooterMotorLeft.setVelocity(0);

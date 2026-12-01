@@ -33,7 +33,10 @@ public class DriverControlFO extends OpMode {
     private Pose currentPose = poseFactory.of(0.0,0.0,0.0);
     private Pose shootingPose = poseFactory.of(0.0,0.0,0.0);
     private Pose turnPose = poseFactory.of(0.0,0.0,0.0);
-    private Pose driftPose = poseFactory.of(0.0,0.0,0.0);
+    //private Pose driftPose = poseFactory.of(0.0,0.0,0.0);
+
+    private double targetVelocity = 1000;
+    private boolean shooting = false;
     private RGBIndicator rgb;
 
     private Shooter shooter;
@@ -85,10 +88,20 @@ public class DriverControlFO extends OpMode {
 //                    currentState = DriveState.DRIFTING;
 //                }
                 if (gamepad2.aWasPressed()){
-                    shooter.setVelocity(2000);
+                    shooting = true;
+                }
+                if (shooting = true){
+                    shooter.setVelocity((targetVelocity));
                 }
                 if (gamepad2.bWasPressed()){
                     shooter.setVelocity(0);
+                    shooting = false;
+                }
+                if (gamepad2.dpadUpWasPressed()){
+                    targetVelocity = targetVelocity + 25;
+                }
+                if (gamepad2.dpadDownWasPressed()){
+                    targetVelocity = targetVelocity - 25;
                 }
                 break;
             case AUTO:
@@ -121,6 +134,7 @@ public class DriverControlFO extends OpMode {
         telemetry.addData("UpPressed?:", driveTrain.sendDpadUpWasPressed());
         telemetry.addData("Left Motor Velocity:", shooter.getVelocityLeft());
         telemetry.addData("Right Motor Velocity:", shooter.getVelocityRight());
+        telemetry.addData("Target Velocity",targetVelocity);
         telemetry.update();
 
     }

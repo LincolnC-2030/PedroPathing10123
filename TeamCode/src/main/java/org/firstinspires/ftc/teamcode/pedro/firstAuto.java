@@ -22,7 +22,7 @@ public class firstAuto extends OpMode {
     // Here the currently defined poses:
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startPose = poseFactory.of(32, 10, 0);
-    private final Pose restartPose = poseFactory.of(32, 0, 0);
+    private final Pose restartPose = poseFactory.of(32, -10, 0);
     private final Pose shootingPoint = poseFactory.of(58.64, 24.59, -90);
     private final Pose pickUpPoint = poseFactory.of(31.9, 10, -180);
     private final Pose endPickUpPoint = poseFactory.of(10, 10, -180);
@@ -37,14 +37,15 @@ public class firstAuto extends OpMode {
     private final ElapsedTime stateTimer = new ElapsedTime();
     public void timer() {
         stateTimer.reset();
-        if (stateTimer.seconds() > 3.0) {
-            stateTimer.reset();
+        while (true) {
+            if (!(stateTimer.seconds() < 3.0)) break;
         }
+        stateTimer.reset();
     }
     private Command autoRoutine() {
         return sequential(
                 follow(follower, startToScore()),
-                // Add mechanism commands here.
+
                 follow(follower, scoreToPickUp()),
                 follow(follower, pickingUp()),
                 follow(follower, pickUpToShoot()),
@@ -86,19 +87,18 @@ public class firstAuto extends OpMode {
         return line(startPose, shootingPoint).linear(startPose, shootingPoint);
         }
     private Path scoreToPickUp(){
-        timer();
         return line(shootingPoint, pickUpPoint).linear(shootingPoint, pickUpPoint);
     }
 
     private Path pickingUp(){
         return line(pickUpPoint, endPickUpPoint).linear(pickUpPoint, endPickUpPoint);
+
     }
 
     private Path pickUpToShoot(){
         return curve(endPickUpPoint, shooterControlPoseOne, shooterControlPoseTwo, secondShootingPoint).linear(endPickUpPoint, secondShootingPoint);
     }
     private Path shootToPark(){
-        timer();
         return line(endPickUpPoint, parkingPoint).linear(endPickUpPoint, parkingPoint);
     }
 
