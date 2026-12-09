@@ -43,7 +43,6 @@ public class Shooter {
         shooterMotorRight.setVelocity(0);
 
     }
-
     public double getVelocityLeft(){
         return shooterMotorLeft.getVelocity();
     }

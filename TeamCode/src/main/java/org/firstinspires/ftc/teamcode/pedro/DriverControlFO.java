@@ -35,7 +35,7 @@ public class DriverControlFO extends OpMode {
     private Pose turnPose = poseFactory.of(0.0,0.0,0.0);
     //private Pose driftPose = poseFactory.of(0.0,0.0,0.0);
 
-    private double targetVelocity = 1000;
+    private double targetVelocity = 1100;
     private boolean shooting = false;
     private RGBIndicator rgb;
 
@@ -90,7 +90,7 @@ public class DriverControlFO extends OpMode {
                 if (gamepad2.aWasPressed()){
                     shooting = true;
                 }
-                if (shooting = true){
+                if (shooting){
                     shooter.setVelocity((targetVelocity));
                 }
                 if (gamepad2.bWasPressed()){
@@ -99,9 +99,20 @@ public class DriverControlFO extends OpMode {
                 }
                 if (gamepad2.dpadUpWasPressed()){
                     targetVelocity = targetVelocity + 25;
+                    if (shooting) {
+                        shooter.setVelocity(targetVelocity);
+                    }
+
                 }
                 if (gamepad2.dpadDownWasPressed()){
                     targetVelocity = targetVelocity - 25;
+                    if (shooting) {
+                        shooter.setVelocity(targetVelocity);
+                    }
+
+                }
+                if (gamepad1.share){
+
                 }
                 break;
             case AUTO:

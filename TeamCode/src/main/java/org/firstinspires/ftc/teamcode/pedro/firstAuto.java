@@ -16,10 +16,14 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import org.firstinspires.ftc.teamcode.pedro.Subsystems.RGBIndicator;
+import org.firstinspires.ftc.teamcode.pedro.Subsystems.Shooter;
 
 @Autonomous
 public class firstAuto extends OpMode {
     // Here the currently defined poses:
+    ElapsedTime timer = new ElapsedTime();
+
+    private DriverControlFO targetVelocity;;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startPose = poseFactory.of(32, 10, 0);
     private final Pose restartPose = poseFactory.of(32, -10, 0);
@@ -29,23 +33,23 @@ public class firstAuto extends OpMode {
     private RGBIndicator rgb;
     private final Pose secondShootingPoint = poseFactory.of(58.64, 115.36, 90);
     private final Pose parkingPoint = poseFactory.of(16.63, 115.6, 0);
-
     private Follower follower; // Add this
     private final PoseFactory p = PoseFactory.degrees(); // add this
     private final Pose shooterControlPoseOne = p.of(36.1, 89.5, 90);
     private final Pose shooterControlPoseTwo = p.of(16.63, 104.31, 90);
     private final ElapsedTime stateTimer = new ElapsedTime();
-    public void timer() {
-        stateTimer.reset();
-        while (true) {
-            if (!(stateTimer.seconds() < 3.0)) break;
+    private Shooter shooter;
+    public void shootTimer(double seconds) {
+        timer.reset();
+        while (timer.seconds() < seconds) {
+            shooter.setVelocity(1100);
         }
-        stateTimer.reset();
+       shooter.setVelocity(0);
     }
+
     private Command autoRoutine() {
         return sequential(
                 follow(follower, startToScore()),
-
                 follow(follower, scoreToPickUp()),
                 follow(follower, pickingUp()),
                 follow(follower, pickUpToShoot()),
@@ -65,6 +69,10 @@ public class firstAuto extends OpMode {
         rgb = new RGBIndicator(hardwareMap);
         telemetry.addLine("DISCLAIMER! If participating in match, please speak to nearest programmer about disabling the reset pose");
         telemetry.update();
+        shooter.setVelocity(1100);
+        timer.reset();
+
+
 
     }
 
@@ -80,6 +88,7 @@ public class firstAuto extends OpMode {
         follower.update();
         Scheduler.execute();
         rgb.setRED();
+        shootTimer(5);
     }
 
     //  Here are our paths:
@@ -87,6 +96,7 @@ public class firstAuto extends OpMode {
         return line(startPose, shootingPoint).linear(startPose, shootingPoint);
         }
     private Path scoreToPickUp(){
+        shootTimer(5);
         return line(shootingPoint, pickUpPoint).linear(shootingPoint, pickUpPoint);
     }
 
@@ -99,10 +109,12 @@ public class firstAuto extends OpMode {
         return curve(endPickUpPoint, shooterControlPoseOne, shooterControlPoseTwo, secondShootingPoint).linear(endPickUpPoint, secondShootingPoint);
     }
     private Path shootToPark(){
+        shootTimer(5);
         return line(endPickUpPoint, parkingPoint).linear(endPickUpPoint, parkingPoint);
     }
 
     private Path backToStart(){
+
         return line(parkingPoint, startPose).linear(parkingPoint, restartPose);
     }
     // other poses...

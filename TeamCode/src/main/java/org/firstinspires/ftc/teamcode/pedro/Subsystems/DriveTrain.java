@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.pedro.Subsystems;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad2;
+
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -19,6 +21,8 @@ public class DriveTrain {
     private DcMotor frm;
     private DcMotor blm;
     private DcMotor brm;
+    private DcMotor inta;
+    private DcMotor ki;
     private IMU imu;
 
     private double speedLimit = 0.8;
@@ -36,16 +40,22 @@ public class DriveTrain {
         frm = hardwareMap.get(DcMotor.class, "frontRightMotor");
         blm = hardwareMap.get(DcMotor.class, "backLeftMotor");
         brm = hardwareMap.get(DcMotor.class, "backRightMotor");
+        inta = hardwareMap.get(DcMotor.class,"intakeMotor");
+        ki = hardwareMap.get(DcMotor.class,"kickMotor");
         flm.setDirection(DcMotorSimple.Direction.REVERSE);
         blm.setDirection(DcMotorSimple.Direction.REVERSE);
         flm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         frm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         blm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         brm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        inta.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        ki.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         flm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         blm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         brm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        inta.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        ki.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // IMU wth wilted rose emoji
 //        imu = hardwareMap.get(IMU.class, "REVimu");
@@ -89,6 +99,10 @@ public class DriveTrain {
 
         }
         // mid
+        if (gamepad1.yWasPressed()){
+            ki.setPower(1);
+            inta.setPower(1);
+        }
 
         // get the values from the controller
         if (Math.abs(gamepad1.left_stick_y) > .05) drive = -1 * gamepad1.left_stick_y;
