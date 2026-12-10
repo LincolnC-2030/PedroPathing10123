@@ -40,22 +40,24 @@ public class DriveTrain {
         frm = hardwareMap.get(DcMotor.class, "frontRightMotor");
         blm = hardwareMap.get(DcMotor.class, "backLeftMotor");
         brm = hardwareMap.get(DcMotor.class, "backRightMotor");
-        inta = hardwareMap.get(DcMotor.class,"intakeMotor");
-        ki = hardwareMap.get(DcMotor.class,"kickMotor");
+//        inta = hardwareMap.get(DcMotor.class,"intakeMotor");
+//        ki = hardwareMap.get(DcMotor.class,"kickMotor");
         flm.setDirection(DcMotorSimple.Direction.REVERSE);
         blm.setDirection(DcMotorSimple.Direction.REVERSE);
+//        inta.setDirection(DcMotorSimple.Direction.REVERSE);
+//        ki.setDirection(DcMotorSimple.Direction.REVERSE);
         flm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         frm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         blm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         brm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        inta.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        ki.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+//        inta.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+//        ki.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         flm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         blm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         brm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        inta.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        ki.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        inta.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        ki.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // IMU wth wilted rose emoji
 //        imu = hardwareMap.get(IMU.class, "REVimu");
@@ -99,10 +101,18 @@ public class DriveTrain {
 
         }
         // mid
-        if (gamepad1.yWasPressed()){
-            ki.setPower(1);
-            inta.setPower(1);
-        }
+
+         //   if (gamepad1.yWasPressed()){
+         //       if (ki.getPower() == 1.0){
+           //         ki.setPower(0);
+         //           inta.setPower(0);
+         //       }
+          //      else{
+           //         ki.setPower(0.5);
+             //       inta.setPower(0.5);
+               // }
+           // }
+
 
         // get the values from the controller
         if (Math.abs(gamepad1.left_stick_y) > .05) drive = -1 * gamepad1.left_stick_y;

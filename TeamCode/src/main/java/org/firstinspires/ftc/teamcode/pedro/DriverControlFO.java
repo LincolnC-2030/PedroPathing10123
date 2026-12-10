@@ -10,6 +10,8 @@ import com.qualcomm.hardware.motors.GoBILDA5201Series;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Light;
 import com.qualcomm.robotcore.hardware.LightBlinker;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -22,6 +24,7 @@ import org.firstinspires.ftc.teamcode.pedro.Subsystems.Shooter;
 @TeleOp(name = "Driver Control Field Oriented")
 public class DriverControlFO extends OpMode {
     DriveTrain driveTrain;
+
     private enum DriveState{
         MANUAL,
         AUTO,
@@ -42,6 +45,8 @@ public class DriverControlFO extends OpMode {
     private Shooter shooter;
 
 
+
+
     @Override
     public void init() {
         rgb = new RGBIndicator(hardwareMap);
@@ -52,6 +57,7 @@ public class DriverControlFO extends OpMode {
         shooter = new Shooter(hardwareMap);
         driveTrain = new DriveTrain(hardwareMap, follower);
 //        driveTrain.resetIMU();
+
     }
 
     @Override
@@ -77,6 +83,18 @@ public class DriverControlFO extends OpMode {
                         currentState = DriveState.AUTO;
                     }
                 }
+                if (gamepad2.leftBumperWasPressed()) {
+                    shooter.setIntake(.6);
+                }
+                if (gamepad2.leftTriggerWasPressed()){
+                    shooter.setIntake(-.6);
+                }
+                if (gamepad2.rightBumperWasPressed()){
+                   shooter.setKicker(.5);
+                }
+                if (gamepad2.rightTriggerWasPressed()){
+                    shooter.setKicker(-.6);
+                }
                 if (gamepad1.bWasPressed()){
                     currentPose = follower.pose();
                     turnPose = poseFactory.of(currentPose.x()+0.0001, currentPose.y()+0.0001,follower.pose().heading()-180*-1);
@@ -90,6 +108,7 @@ public class DriverControlFO extends OpMode {
                 if (gamepad2.aWasPressed()){
                     shooting = true;
                 }
+
                 if (shooting){
                     shooter.setVelocity((targetVelocity));
                 }

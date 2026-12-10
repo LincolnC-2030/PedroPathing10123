@@ -12,6 +12,7 @@ import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.pedropathing.ivy.Command;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import static com.pedropathing.ivy.groups.Groups.sequential;
@@ -22,7 +23,8 @@ import org.firstinspires.ftc.teamcode.pedro.Subsystems.Shooter;
 public class firstAuto extends OpMode {
     // Here the currently defined poses:
     ElapsedTime timer = new ElapsedTime();
-
+    private DcMotorEx kickMotor;
+    private DcMotorEx intakeMotor;
     private DriverControlFO targetVelocity;;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startPose = poseFactory.of(32, 10, 0);
@@ -42,9 +44,13 @@ public class firstAuto extends OpMode {
     public void shootTimer(double seconds) {
         timer.reset();
         while (timer.seconds() < seconds) {
+            shooter.setIntake(.6);
+            shooter.setKicker(.6);
             shooter.setVelocity(1100);
         }
        shooter.setVelocity(0);
+        shooter.setKicker(0);
+        shooter.setIntake(0);
     }
 
     private Command autoRoutine() {

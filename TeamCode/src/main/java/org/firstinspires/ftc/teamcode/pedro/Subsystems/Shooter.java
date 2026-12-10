@@ -14,6 +14,9 @@ public class Shooter {
     public static double D = 0.0;
     public static double F = 12.0;
 
+    private DcMotorEx ki, inta;
+
+
     public Shooter(HardwareMap hardwareMap){
         shooterMotorLeft = hardwareMap.get(DcMotorEx.class, "shooterMotorLeft");
         shooterMotorRight = hardwareMap.get(DcMotorEx.class, "shooterMotorRight");
@@ -24,13 +27,19 @@ public class Shooter {
         shooterMotorRight.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         shooterMotorLeft.setDirection(DcMotorSimple.Direction.REVERSE);
         shooterMotorRight.setDirection(DcMotorSimple.Direction.FORWARD);
-
-
         shooterMotorLeft.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
         shooterMotorRight.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
-
-
         setPIDF(P, I, D, F);
+
+        ki = hardwareMap.get(DcMotorEx.class,"kickMotor");
+        inta = hardwareMap.get(DcMotorEx.class,"intakeMotor");
+        ki.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        ki.setDirection(DcMotorSimple.Direction.REVERSE);
+        ki.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+        inta.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        inta.setDirection(DcMotorSimple.Direction.REVERSE);
+        inta.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+
 
         }
 
@@ -60,4 +69,25 @@ public class Shooter {
                 new PIDFCoefficients(P, I, D, F)
         );
     }
+
+    public void setKicker(double power){
+        if (ki.getPower() != 0){
+            ki.setPower(0);
+        }
+        else{
+            ki.setPower(power);
+        }
+
+    }
+    public void setIntake(double power) {
+        if (inta.getPower() != 0){
+            inta.setPower(0);
+        }
+        else{
+            inta.setPower(power);
+        }
+    }
+
+
+
 }
