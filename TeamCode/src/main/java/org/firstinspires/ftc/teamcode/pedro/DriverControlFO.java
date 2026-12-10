@@ -95,13 +95,13 @@ public class DriverControlFO extends OpMode {
                 if (gamepad2.rightTriggerWasPressed()){
                     shooter.setKicker(-.6);
                 }
-                if (gamepad1.bWasPressed()){
-                    currentPose = follower.pose();
-                    turnPose = poseFactory.of(currentPose.x()+0.0001, currentPose.y()+0.0001,follower.pose().heading()-180*-1);
-                    Path pathTurn = line(currentPose,turnPose).linear(currentPose,turnPose);
-                    follower.follow(pathTurn);
-                    currentState = DriveState.AUTO;
-                }
+//                if (gamepad1.bWasPressed()){
+//                    currentPose = follower.pose();
+//                    turnPose = poseFactory.of(currentPose.x()+0.0001, currentPose.y()+0.0001,follower.pose().heading()-180*-1);
+//                    Path pathTurn = line(currentPose,turnPose).linear(currentPose,turnPose);
+//                    follower.follow(pathTurn);
+//                    currentState = DriveState.AUTO;
+//                }
 //                if (gamepad1.yWasPressed()){
 //                    currentState = DriveState.DRIFTING;
 //                }
@@ -110,7 +110,7 @@ public class DriverControlFO extends OpMode {
                 }
 
                 if (shooting){
-                    shooter.setVelocity((targetVelocity));
+                    shooter.setVelocity(targetVelocity);
                 }
                 if (gamepad2.bWasPressed()){
                     shooter.setVelocity(0);
