@@ -71,21 +71,21 @@ public class Shooter {
     }
 
     public void setKicker(double power){
-        if (ki.getPower() != 0){
-            ki.setPower(0);
-        }
-        else{
+//        if (ki.getPower() != 0){
+//            ki.setPower(0);
+//        }
+//        else{
             ki.setPower(power);
-        }
+//        }
 
     }
     public void setIntake(double power) {
-        if (inta.getPower() != 0){
-            inta.setPower(0);
-        }
-        else{
+//        if (inta.getPower() != 0){
+//            inta.setPower(0);
+//        }
+//        else{
             inta.setPower(power);
-        }
+//        }
     }
 
 

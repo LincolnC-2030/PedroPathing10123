@@ -84,17 +84,40 @@ public class DriverControlFO extends OpMode {
                     }
                 }
                 if (gamepad2.leftBumperWasPressed()) {
-                    shooter.setIntake(.6);
+                    if (gamepad2.y) {
+                        shooter.setIntake(.3);
+                    }
+                    else {
+                        shooter.setIntake(.9);
+                    }
                 }
-                if (gamepad2.leftTriggerWasPressed()){
-                    shooter.setIntake(-.6);
+                if (gamepad2.leftBumperWasReleased()) shooter.setIntake(0);
+                if (gamepad2.left_trigger_pressed) {
+                    if (gamepad2.y) {
+                        shooter.setIntake(-.3);
+                    } else {
+                        shooter.setIntake(-.9);
+                    }
                 }
-                if (gamepad2.rightBumperWasPressed()){
-                   shooter.setKicker(.5);
+                if (gamepad2.leftTriggerWasReleased()) shooter.setIntake(0);
+                if (gamepad2.rightBumperWasPressed()) {
+                    if (gamepad2.y) {
+                        shooter.setKicker(.3);
+                    } else {
+                        shooter.setKicker(.9);
+                    }
                 }
+                if (gamepad2.rightBumperWasReleased()) shooter.setKicker(0);
                 if (gamepad2.rightTriggerWasPressed()){
-                    shooter.setKicker(-.6);
+                    if (gamepad2.y) {
+                        shooter.setKicker(-.3);
+                    }
+                    else {
+                        shooter.setKicker(-.9);
+                    }
                 }
+                if (gamepad2.rightTriggerWasReleased()) shooter.setKicker(0);
+
 //                if (gamepad1.bWasPressed()){
 //                    currentPose = follower.pose();
 //                    turnPose = poseFactory.of(currentPose.x()+0.0001, currentPose.y()+0.0001,follower.pose().heading()-180*-1);
@@ -125,6 +148,20 @@ public class DriverControlFO extends OpMode {
                 }
                 if (gamepad2.dpadDownWasPressed()){
                     targetVelocity = targetVelocity - 25;
+                    if (shooting) {
+                        shooter.setVelocity(targetVelocity);
+                    }
+
+                }
+                if (gamepad2.dpadLeftWasPressed()){
+                    targetVelocity = targetVelocity - 100;
+                    if (shooting) {
+                        shooter.setVelocity(targetVelocity);
+                    }
+
+                }
+                if (gamepad2.dpadRightWasPressed()){
+                    targetVelocity = targetVelocity + 1000;
                     if (shooting) {
                         shooter.setVelocity(targetVelocity);
                     }

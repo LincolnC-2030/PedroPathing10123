@@ -23,9 +23,6 @@ import org.firstinspires.ftc.teamcode.pedro.Subsystems.Shooter;
 public class firstAuto extends OpMode {
     // Here the currently defined poses:
     ElapsedTime timer = new ElapsedTime();
-    private DcMotorEx kickMotor;
-    private DcMotorEx intakeMotor;
-    private DriverControlFO targetVelocity;;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startPose = poseFactory.of(32, 10, 0);
     private final Pose restartPose = poseFactory.of(32, -10, 0);
@@ -44,26 +41,32 @@ public class firstAuto extends OpMode {
     public void shootTimer(double seconds) {
         timer.reset();
         while (timer.seconds() < seconds) {
-            shooter.setIntake(.6);
-            shooter.setKicker(.6);
+            telemetry.addData("Seconds remaining in current shooting session: ",seconds);
+            telemetry.update();
+            shooter.setIntake(.9);
+            shooter.setKicker(.9);
             shooter.setVelocity(1100);
         }
-       shooter.setVelocity(0);
+        shooter.setVelocity(0);
         shooter.setKicker(0);
-        shooter.setIntake(0);
+        shooter.setIntake(.9);
     }
 
+    private Command Shooting = Command.build()
+            .setStart(() -> {
+                shootTimer(5);
+    })
+            .setDone(() -> true);
     private Command autoRoutine() {
         return sequential(
                 follow(follower, startToScore()),
+                Shooting,
                 follow(follower, scoreToPickUp()),
                 follow(follower, pickingUp()),
                 follow(follower, pickUpToShoot()),
-                follow(follower, shootToPark()),
-                follow(follower, backToStart())
-
-
-
+                Shooting,
+                follow(follower, shootToPark())
+//                follow(follower, backToStart())
                 );
     }
     @Override
@@ -73,10 +76,12 @@ public class firstAuto extends OpMode {
         follower.setPose(startPose);
         follower.update();
         rgb = new RGBIndicator(hardwareMap);
-        telemetry.addLine("DISCLAIMER! If participating in match, please speak to nearest programmer about disabling the reset pose");
+//        telemetry.addLine("DISCLAIMER! If participating in match, please speak to nearest programmer about disabling the reset pose");
         telemetry.update();
-        shooter.setVelocity(1100);
+        shooter =  new Shooter(hardwareMap);
+//        shooter.setVelocity(1100);
         timer.reset();
+        autoRoutine();
 
 
 
@@ -85,7 +90,6 @@ public class firstAuto extends OpMode {
     @Override
     public void start() {
         schedule(autoRoutine());
-        stateTimer.reset();
 
     }
 
@@ -94,15 +98,15 @@ public class firstAuto extends OpMode {
         follower.update();
         Scheduler.execute();
         rgb.setRED();
-        shootTimer(5);
+
     }
 
     //  Here are our paths:
     private Path startToScore() {
         return line(startPose, shootingPoint).linear(startPose, shootingPoint);
+
         }
     private Path scoreToPickUp(){
-        shootTimer(5);
         return line(shootingPoint, pickUpPoint).linear(shootingPoint, pickUpPoint);
     }
 
@@ -115,7 +119,6 @@ public class firstAuto extends OpMode {
         return curve(endPickUpPoint, shooterControlPoseOne, shooterControlPoseTwo, secondShootingPoint).linear(endPickUpPoint, secondShootingPoint);
     }
     private Path shootToPark(){
-        shootTimer(5);
         return line(endPickUpPoint, parkingPoint).linear(endPickUpPoint, parkingPoint);
     }
 
