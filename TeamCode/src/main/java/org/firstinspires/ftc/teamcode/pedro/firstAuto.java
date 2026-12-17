@@ -23,36 +23,44 @@ import org.firstinspires.ftc.teamcode.pedro.Subsystems.Shooter;
 public class firstAuto extends OpMode {
     // Here the currently defined poses:
     ElapsedTime timer = new ElapsedTime();
+    private final double targetVelocity = 1170;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startPose = poseFactory.of(32, 10, 0);
     private final Pose restartPose = poseFactory.of(32, -10, 0);
-    private final Pose shootingPoint = poseFactory.of(58.64, 24.59, -90);
+    private final Pose shootingPoint = poseFactory.of(58.64, 20.53, -90);
     private final Pose pickUpPoint = poseFactory.of(31.9, 10, -180);
     private final Pose endPickUpPoint = poseFactory.of(10, 10, -180);
     private RGBIndicator rgb;
-    private final Pose secondShootingPoint = poseFactory.of(58.64, 115.36, 90);
-    private final Pose parkingPoint = poseFactory.of(16.63, 115.6, 0);
+    private final Pose secondShootingPoint = poseFactory.of(62.06, 120.88, 90);
+    private final Pose parkingPoint = poseFactory.of(16.63, 99.2, 0);
     private Follower follower; // Add this
     private final PoseFactory p = PoseFactory.degrees(); // add this
-    private final Pose shooterControlPoseOne = p.of(36.1, 89.5, 90);
-    private final Pose shooterControlPoseTwo = p.of(16.63, 104.31, 90);
+    private final Pose shooterControlPoseOne = p.of(62.3, 2.26, 90);
+    private final Pose shooterControlPoseTwo = p.of(62.05, 19.37, 90);
     private final ElapsedTime stateTimer = new ElapsedTime();
     private Shooter shooter;
     public void shootTimer(double seconds) {
         timer.reset();
+        while (timer.seconds() < 4){
+            shooter.setKicker(0);
+            shooter.setIntake(0);
+            shooter.setVelocity(targetVelocity, true);
+        }
+        timer.reset();
         while (timer.seconds() < seconds) {
-            telemetry.addData("Seconds remaining in current shooting session: ",seconds);
             telemetry.update();
             shooter.setIntake(.9);
             shooter.setKicker(.9);
-            shooter.setVelocity(1100);
         }
-        shooter.setVelocity(0);
-        shooter.setKicker(0);
+        shooter.setVelocity(targetVelocity, true);
+        shooter.setKicker(.0);
         shooter.setIntake(.9);
+        telemetry.addData("right..", shooter.getVelocityRight());
+        telemetry.addData("left..", shooter.getVelocityLeft());
+        telemetry.update();
     }
 
-    private Command Shooting = Command.build()
+    private final Command Shooting = Command.build()
             .setStart(() -> {
                 shootTimer(5);
     })
@@ -90,6 +98,7 @@ public class firstAuto extends OpMode {
     @Override
     public void start() {
         schedule(autoRoutine());
+//        shooter.setVelocity(targetVelocity, true);
 
     }
 
@@ -98,28 +107,37 @@ public class firstAuto extends OpMode {
         follower.update();
         Scheduler.execute();
         rgb.setRED();
+        telemetry.addData("right..", shooter.getVelocityRight());
+        telemetry.addData("left..", shooter.getVelocityLeft());
+        telemetry.update();
 
     }
 
     //  Here are our paths:
     private Path startToScore() {
-        return line(startPose, shootingPoint).linear(startPose, shootingPoint);
-
+        // This extra addition is to test if the robot will skip over it's current path if it doesn't reach it's point withen a set time limit...
+        return line(startPose, shootingPoint).linear(startPose, shootingPoint).with(Constants.foresightConfig.timeoutConstraint.at(1000.0));
+//        return line(startPose, shootingPoint).linear(startPose, shootingPoint;
         }
     private Path scoreToPickUp(){
-        return line(shootingPoint, pickUpPoint).linear(shootingPoint, pickUpPoint);
+//        return line(shootingPoint, pickUpPoint).linear(shootingPoint, pickUpPoint).with(Constants.foresightConfig.timeoutConstraint.at(1000.0));
+        return line(shootingPoint, pickUpPoint)
+                .with(Constants.foresightConfig.timeoutConstraint.at(1000.0))
+                .linear(shootingPoint, pickUpPoint);
     }
 
+
     private Path pickingUp(){
-        return line(pickUpPoint, endPickUpPoint).linear(pickUpPoint, endPickUpPoint);
+        return line(pickUpPoint, endPickUpPoint).linear(pickUpPoint, endPickUpPoint).with(Constants.foresightConfig.timeoutConstraint.at(1000.0));
 
     }
 
     private Path pickUpToShoot(){
-        return curve(endPickUpPoint, shooterControlPoseOne, shooterControlPoseTwo, secondShootingPoint).linear(endPickUpPoint, secondShootingPoint);
+        return curve(endPickUpPoint, shooterControlPoseOne, shooterControlPoseTwo, secondShootingPoint).linear(endPickUpPoint, secondShootingPoint).with(Constants.foresightConfig.timeoutConstraint.at(1000.0));
     }
     private Path shootToPark(){
-        return line(endPickUpPoint, parkingPoint).linear(endPickUpPoint, parkingPoint);
+//        return line
+        return line(endPickUpPoint, parkingPoint).linear(endPickUpPoint, parkingPoint).with(Constants.foresightConfig.timeoutConstraint.at(1000.0));
     }
 
     private Path backToStart(){

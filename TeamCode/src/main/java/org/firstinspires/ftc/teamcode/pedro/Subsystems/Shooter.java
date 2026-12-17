@@ -5,16 +5,18 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.hardware.Servo;
 
 public class Shooter {
     private DcMotorEx shooterMotorLeft;
     private DcMotorEx shooterMotorRight;
-    public static double P = 10.0;
-    public static double I = 3.0;
+    public static double P = 0.0;
+    public static double I = 0.0;//+3.0;
     public static double D = 0.0;
-    public static double F = 12.0;
+    public static double F = 15.0;
 
     private DcMotorEx ki, inta;
+    private Servo pollenPusher;
 
 
     public Shooter(HardwareMap hardwareMap){
@@ -40,12 +42,24 @@ public class Shooter {
         inta.setDirection(DcMotorSimple.Direction.REVERSE);
         inta.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
 
+        pollenPusher = hardwareMap.get(Servo.class, "pollenPusher");
+        pollenPusher.setDirection(Servo.Direction.REVERSE);
+
 
         }
 
-    public void setVelocity(double targetTicksPerSec){
-        shooterMotorLeft.setVelocity(targetTicksPerSec);
-        shooterMotorRight.setVelocity(targetTicksPerSec);
+    public void setVelocity(double targetTicksPerSec, boolean doThis){
+        if (!doThis){
+            shooterMotorLeft.setVelocity(0);
+            shooterMotorRight.setVelocity(0);
+        }
+        else{
+            shooterMotorLeft.setVelocity(targetTicksPerSec);
+            shooterMotorRight.setVelocity(targetTicksPerSec);
+//            shooterMotorRight.setPower(1.0);
+//            shooterMotorLeft.setPower(1.0);
+            // 30 80 modifiers were the last, but maybe pidf should be the thing that helps this?
+        }
 }
     public void stop(){
         shooterMotorLeft.setVelocity(0);
@@ -86,6 +100,12 @@ public class Shooter {
 //        else{
             inta.setPower(power);
 //        }
+    }
+    public void pushThatPollen(double amount){
+        if (pollenPusher.getPosition() != 0.0){
+            pollenPusher.setPosition(0.0);
+        }
+        else pollenPusher.setPosition(0.63);
     }
 
 

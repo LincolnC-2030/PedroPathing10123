@@ -38,7 +38,7 @@ public class DriverControlFO extends OpMode {
     private Pose turnPose = poseFactory.of(0.0,0.0,0.0);
     //private Pose driftPose = poseFactory.of(0.0,0.0,0.0);
 
-    private double targetVelocity = 1100;
+    private double targetVelocity = 1200;
     private boolean shooting = false;
     private RGBIndicator rgb;
 
@@ -133,43 +133,44 @@ public class DriverControlFO extends OpMode {
                 }
 
                 if (shooting){
-                    shooter.setVelocity(targetVelocity);
+                    shooter.setVelocity(targetVelocity, true);
                 }
                 if (gamepad2.bWasPressed()){
-                    shooter.setVelocity(0);
+                    shooter.setVelocity(0, false);
                     shooting = false;
                 }
                 if (gamepad2.dpadUpWasPressed()){
                     targetVelocity = targetVelocity + 25;
                     if (shooting) {
-                        shooter.setVelocity(targetVelocity);
+                        shooter.setVelocity(targetVelocity, true);
                     }
 
                 }
                 if (gamepad2.dpadDownWasPressed()){
                     targetVelocity = targetVelocity - 25;
                     if (shooting) {
-                        shooter.setVelocity(targetVelocity);
+                        shooter.setVelocity(targetVelocity, true);
                     }
 
                 }
                 if (gamepad2.dpadLeftWasPressed()){
                     targetVelocity = targetVelocity - 100;
                     if (shooting) {
-                        shooter.setVelocity(targetVelocity);
+                        shooter.setVelocity(targetVelocity, true);
                     }
 
                 }
                 if (gamepad2.dpadRightWasPressed()){
-                    targetVelocity = targetVelocity + 1000;
+                    targetVelocity = targetVelocity + 100;
                     if (shooting) {
-                        shooter.setVelocity(targetVelocity);
+                        shooter.setVelocity(targetVelocity, true);
                     }
 
                 }
-                if (gamepad1.share){
-
+                if (gamepad2.xWasPressed()){
+                    shooter.pushThatPollen(0);
                 }
+
                 break;
             case AUTO:
                 gamepad1.rumble(25);
